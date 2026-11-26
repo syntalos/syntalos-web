@@ -59,20 +59,26 @@ class SyWebBuilder:
         if os.path.exists(db2_path):
             return db2_path
 
+        print('➤ Downloading Doxybook2...')
+        response = requests.get(DOXYBOOK2_REL_URL, stream=True, timeout=60)
+        response.raise_for_status()
+
+        # the file must be closed (and therefore flushed) before we can read it back as zip
         with NamedTemporaryFile(delete=False, suffix='.zip') as temp_zip:
             temp_zip_path = temp_zip.name
-
-            response = requests.get(DOXYBOOK2_REL_URL, stream=True)
-            response.raise_for_status()
             for chunk in response.iter_content(chunk_size=8192):
                 if chunk:
                     temp_zip.write(chunk)
 
+        try:
             with zipfile.ZipFile(temp_zip_path, 'r') as zip_ref:
                 # extract only the binary
                 zip_ref.extract('bin/doxybook2', self._local_ws)
-            st = os.stat(db2_path)
-            os.chmod(db2_path, st.st_mode | stat.S_IEXEC)
+        finally:
+            os.remove(temp_zip_path)
+
+        st = os.stat(db2_path)
+        os.chmod(db2_path, st.st_mode | stat.S_IEXEC)
 
         return db2_path
 
