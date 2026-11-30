@@ -65,7 +65,7 @@ import syntalos_mlink as syl
 oport_fm = syl.get_output_port('firmatactl-out')
 
 # Capture identity once. Construction is side-effect-free.
-switch = syl.HwInputLine(oport_fm, line_id=7, pullup=True)
+switch = syl.HwInputLine(oport_fm, line_id=7, pull=syl.LinePull.UP)
 led    = syl.HwOutputLine(oport_fm, line_id=8)
 
 def start():
@@ -89,6 +89,11 @@ Notes:
 - `HwOutputLine(port, line_id, analog=True)` exposes `set_analog_value(code)`
   for DAC-style outputs. Calling `set_value` or `pulse` on an analog line
   (or `set_analog_value` on a digital line) raises a clear `SyntalosPyError`.
+- `HwInputLine` takes the pull resistor as `pull=syl.LinePull.UP`, `DOWN` or
+  `NONE`. Without it, the input keeps the pull resistor the device module has
+  configured for the line (`LinePull.DEFAULT`), which is no pull
+  resistor for devices without such a configuration, like Firmata boards.
+  The older `pullup=True` / `pulldown=True` arguments still work.
 
 ### Reading line readings
 
