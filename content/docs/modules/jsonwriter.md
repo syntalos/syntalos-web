@@ -56,10 +56,11 @@ with open('/path/to/data.json.zst', 'rb') as f:
     zr = dctx.stream_reader(f)
     jd = json.load(zr)
 
-collection_id = jd.pop('collection_id')
-time_unit = jd.pop('time_unit')
-data_unit = jd.pop('data_unit')
-df = pd.DataFrame(jd.pop('data'), columns=jd.pop('columns'))
+collection_id = jd['collection_id']
+# units are only stored if the data has them
+time_unit = jd.get('time_unit')
+data_unit = jd.get('data_unit')
+df = pd.DataFrame(jd['data'], columns=jd['columns'])
 
 print(collection_id)
 print(time_unit, data_unit)
@@ -83,11 +84,12 @@ making them distinguishable.
 
 ## Ports
 
-| Name                | Direction | Data Type         | Description         |
-|---------------------|-----------|-------------------|---------------------|
-| 🠺Float Signals      | In        | `SignalBlockF32`  | Float signal data   |
-| 🠺Integer Signals    | In        | `SignalBlockI32`  | Integer signal data |
-| 🠺Table Rows         | In        | `TableRow`        | Table rows to save  |
+| Name                | Direction | Data Type         | Description                                      |
+|---------------------|-----------|-------------------|--------------------------------------------------|
+| 🠺Float Signals      | In        | `SignalBlockF32`  | Float signal data                                |
+| 🠺Integer Signals    | In        | `SignalBlockI32`  | Integer signal data                              |
+| 🠺Table Rows         | In        | `TableRow`        | Table rows to save                               |
+| 🠺Line Readings      | In        | `LineReading`     | Digital line events, stored as [line_id, value]  |
 
 
 ## Stream Metadata
@@ -101,3 +103,7 @@ those values are persisted as `data_scale` / `data_offset` attributes on the res
 consumers can recover physical units from the recording.
 
 For `TableRow` data, the `table_header` metadata entry must be set.
+
+For *Line Readings*, the columns are always the timestamp, `line_id` and `value`. The `signal_names` of such a
+stream (the labels of its lines) and its `lines` (the line IDs these labels belong to, in the same order) are
+stored as attributes of the dataset, and in the header of *Metadata-extended JSON* files.

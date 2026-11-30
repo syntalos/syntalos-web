@@ -54,3 +54,7 @@ keys are read and persisted as attributes on the resulting Zarr array:
 When the upstream module emits raw samples plus an affine scale/offset, the writer preserves the raw samples in the
 Zarr array and stores `data_scale` / `data_offset` as array attributes, so the conversion to physical units is
 recoverable from the recording alone.
+
+For *Line Readings*, the columns of the data array are always `line_id` and `value`. The `signal_names` of such a
+stream (the labels of its lines) and its `lines` (the line IDs these labels belong to, in the same order) are only
+stored as attributes of the dataset.
