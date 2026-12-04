@@ -52,6 +52,8 @@ features = ['show-settings']
 Using the `name` and `description` fields, you can set a human-readable name and short description for your module.
 The `icon` field denotes the filename of an icon file to visually represent your module relative to the module's root directory.
 It is recommended to pick a vector graphic in SVG/SVGZ format here, but a PNG raster graphic will also work.
+The color of the module in the flow graph is derived from its icon. To choose it yourself, add a `color` field,
+for example `color = "#3daee9"`.
 
 You can delete the `devel = true` field, as that hides the module by default and makes it only visible when Syntalos' developer
 mode is active.
