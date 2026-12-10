@@ -39,3 +39,13 @@ recordings first to select the optimal codec and settings for your particular da
 
 For a more detailed explanation, check out the FAQ of the
 [Video Recorder module]({{< ref "/docs/modules/videorecorder" >}}) directly.
+
+
+### Help, my recording is damaged!
+
+If a run was interrupted, for example because Syntalos crashed, the computer lost power, or the used
+disk ran full and there was no space left to finalize the run, the recording was never finished.
+Tools like `edlio` will refuse to read it.
+In most cases, the data that made it to disk can still be saved: [EDL Doctor]({{< ref "/docs/edl-doctor" >}})
+completes interrupted recordings, so they can be read again. You can start it from the Syntalos main window via
+*Help → Repair & Merge Recordings*.
