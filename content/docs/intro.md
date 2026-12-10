@@ -1,6 +1,7 @@
 ---
 title: Introduction
 next: docs/setup/install
+weight: 1
 ---
 
 Acquisition of data from a variety of heterogeneous sources with precisely aligned timestamps is a requirement for many
